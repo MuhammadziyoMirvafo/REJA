@@ -20,7 +20,7 @@ app.get("/hello",  function (req, res) {
     res.send(`<h1 style = "color: red"> HELLO WORLD </h1>`);
 });
 app.get("/gift",  function (req, res) {
-    res.send(`siz sovg'alar bo'limidasiz`);
+    res.send(`siz sovg'alar`);
 });
 
 const server = http.createServer(app);
