@@ -1,31 +1,31 @@
-console.log('BRR: loyiha boshlandi.');
-
-const express = require('express');
+console.log("Web Serverni boshlash");
+const express = require("express");
+const res = require("express/lib/response");
 const app = express();
 const http = require("http");
 
-// 1 
+// 1: Kirish code
 app.use(express.static("public"));
 app.use(express.json());
-app.use(express.urlencoded({extended: true}));
+app.use(express.urlencoded({ extended: true }));
 
-
-// 2 
-// 3
+// 2: Session code
+// 3: Views code
 app.set("views", "views");
 app.set("view engine", "ejs");
 
-// 4
-app.get("/hello",  function (req, res) {
-    res.send(`<h1 style = "color: red"> HELLO WORLD </h1>`);
+// 4 Routing code
+app.post("/create-item", (req, res) => {
+  console.log(req.body);
+  res.json({ test: "success" });
 });
-app.get("/gift",  function (req, res) {
-    res.send(`siz sovg'alar`);
+
+app.get("/", function (req, res) {
+  res.render("harid");
 });
 
 const server = http.createServer(app);
 let PORT = 3000;
-server.listen(PORT, function() {
-    console.log(`the server is running succesfully on port: ${PORT}`);
+server.listen(PORT, function () {
+  console.log(`The server is running successfully on port: ${PORT}`);
 });
-
