@@ -7,7 +7,7 @@
     justify-content:center;
 
     background-color: rgb(212, 213, 232);
-}
+} 
 
 .main_frame {
     position: relative;
@@ -18,7 +18,7 @@
     align-items: center;
     margin-top: 2px;
 
-    background-color: rgb(104, 214, 128);
+    /* background-color: rgb(104, 214, 128); */
 }
 
 .main_frame .left_frame {
@@ -36,8 +36,9 @@
     display: flex;
     flex-direction: column;
 
-    background-color: aqua;
+    /* background-color: aqua; */
 }
+
 
 .main_frame .right_frame {
     position: relative;
@@ -50,6 +51,8 @@
         
     background-color: aqua;
 }
+
+/* LEFT FRAME MAIN  */
 
 .main_frame .left_frame .left_1 {
     position: relative;
@@ -168,37 +171,102 @@ color:#767676;
     width: 221px;
     height: 126px;
     margin-left: 44px;
-    border: 1.5px solid #f0f0f6;
 
-    background-color: aqua;
+    /* background-color: aqua; */
 }
+
+/* LEFT FRAME MY INFO */
 
  .main_frame .left_frame .left_2 {
-    position: relative;
     width: 221px;
-    height: 126px;
-    margin-left: 44px;
-    background-color: aqua;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 0;
+    box-sizing: border-box;
 }
 
-.main_frame .left_frame left_3 {
-    position: relative;
-    width: 220px;
-    height: 153px;
-    margin-top: 25px;
-    margin-left: 45px;
-
-    background-color: aqua;
+.info_row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
-.main_frame .left_frame .left_4 {
-    position: relative;
-    width: 220px;
-    height: 252px;
-    margin-top: 25px;
-    margin-left: 45px;
+.info_label {
+    background-color: #ffb400;
+    color: #222;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+}
 
-    background-color: aqua;
+.info_value {
+    font-size: 12px;
+    color: #222;
+    text-align: right;
+}
+
+.info_value.available {
+     color: #6aaa3a; /* yashil rang */
+}
+
+/* LEFT FRAME LANGUAGE */
+
+.main_frame .left_frame .left_3,
+.left_4 {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  margin-left: 44px;
+}
+
+.section_title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.skill_row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill_top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.skill_name {
+  color: #666;
+}
+
+.skill_percent {
+  color: #444;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  background-color: #fff1cc; /* och sariq fon */
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress_fill {
+  height: 100%;
+  background-color: #ffb400; /* to'liq sariq */
+  border-radius: 2px;
 }
 
 .main_frame .left_frame .left_5 {
@@ -208,6 +276,230 @@ color:#767676;
     margin-top: 25px;
     margin-left: 45px;
 
-    background-color: aqua;
+    /* background-color: aqua; */
 }
 
+.extra_list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* MID FRAME TOP */
+
+.main_frame .mid_frame .hero {
+    position: relative;
+    width: 100%;
+    height: 454px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-sizing: border-box;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.main_frame .mid_frame .hero_text {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main_frame .mid_frame .hero_desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666;
+}
+
+.main_frame .mid_frame .hero_btn {
+    width: 104px;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 12px;
+    color: #222;
+    text-decoration: none;
+    background-color: #ffb400;
+    border-radius: 4px;
+}
+
+.main_frame .mid_frame .hero_img {
+    height: 100%;
+    width: auto;
+    max-width: 300px;
+    object-fit: cover;
+    align-self: flex-end;
+}
+
+/* MID FRAME BOTTOM  */
+
+.main_frame .mid_frame .services {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.services_title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+}
+
+.services_desc {
+    margin: 20px 0 36px;
+    max-width: 330px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #888;
+}
+
+.services_grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.service_card {
+    height: 152px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+.service_icon {
+    font-size: 40px;
+    color: #ffb400;
+    margin-bottom: 18px;
+}
+
+.service_name {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
+}
+
+.service_text {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #888;
+}
+
+.service_card--ad .service_text {
+    margin-bottom: 12px;
+}
+
+.service_link {
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffb400;
+    text-decoration: none;
+}
+
+/* RIGHT FRAME  */
+
+.main_frame .right_frame {
+    position: relative;
+    width: 108px;
+    height: 1315px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+    flex-shrink: 0;
+}
+
+.theme_btn {
+    font-size: 20px;
+    color: #222;
+    text-decoration: none;
+}
+
+.side_nav {
+    flex: 1;                    /* qolgan joyni egallaydi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;    /* tugmalar vertikal o'rtada */
+    align-items: center;
+    gap: 22px;
+}
+
+.nav_btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #efeff4;
+    color: #555;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav_btn:hover,
+.nav_btn.active {
+    background-color: #ffb400;
+    color: #222;
+}
+
+/* tooltip: sichqoncha olib borilganda yoki active bo'lganda chiqadi */
+.nav_btn::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 46px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    border-radius: 3px;
+    background-color: #222;
+    color: #fff;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+/* tooltip pastidagi uchburchak */
+.nav_btn::before {
+    content: "";
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: #222;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.nav_btn:hover::after,
+.nav_btn:hover::before,
+.nav_btn.active::after,
+.nav_btn.active::before {
+    opacity: 1;
+}
