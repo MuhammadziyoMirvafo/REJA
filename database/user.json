@@ -1,7 +1,7 @@
 {
-  "name": "Steve",
+  "name": "Adam",
   "profession": "Software Engineer",
-  "age": 20,
+  "age": 25,
   "residence": "S.Korea",
   "adress": "S.Korea, Busan",
   "languages": ["Uzbek", "Korean", "English"],
@@ -10,7 +10,7 @@
   "work_place": "IT Company",
   "service_desc": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat",
   "about_me": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, volutpat feugiat placerat lobortis. Natoq...",
-  "city": "Denau",
+  "city": "Djizak",
   "title": ["Flower", "Seedlings", "Gardner", "Old", "New"],
   "flower_desc": ["What is a Flower?", "What is a Seedling?", "Who is Gardner?"],
   "flower_name": ["Tulip", "Daffodil", "Poppy", "Sunflower", "Bluebell", "Primrose", "Snowdrop", "Cherry", "blossom"],
