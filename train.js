@@ -1,4 +1,136 @@
-const { compile } = require("ejs");
+// 21-DARS / CALLBACK FUNCTION
+
+// console.log("Jack Ma gives advice🎤");
+
+// const list = [
+//     "Be a good student and study hard", // 0-20
+//     "Follow a right Boss and make lots of mistakes", // 20-30
+//     "Start to work for yourself",                    // 30-40
+//     "Do what you are the best!",                     // 40-50
+//     "Support youth 🤝💵",                          // 50-60
+//     "Relax 😎"                                    // 60 +
+// ];
+
+// // parametrda=> a= age; 
+// function giveAdvice(a, callback) {
+//     if(typeof a !== "number") callback("insert a number!", null);    // callbackning birinchi qismi error, ikkinchi qismi dataga tegishli. 
+//         else if(a <= 20) callback(null, list[0]);
+//         else if(a > 20 && a <= 30) callback(null, list[1]);
+//         else if(a > 30 && a <= 40) callback(null, list[2]);
+//         else if(a > 40 && a <= 50) callback(null, list[3]);
+//         else if(a > 50 && a <= 60) callback(null, list[4]);
+//         else {
+//             setTimeout(function (){
+//                 callback(null, list[5]);
+//             }, 5000);
+//         }
+//     };
+
+//     // 1) dastalbki tartibda passed here 0, giveadvice va passed here 1 ishga tushadi.
+//     // 2) bu urinishda settimeout qo'ydik, va dastal 0 va 1 keyin advice ishga tushadi. 
+//     console.log("passed here 0");
+//           // bu yerda parametr sifatida funciton ishga tushadi.
+//     giveAdvice(88, (err,data) => {
+//         if(err) console.log("ERROR:", err);
+//         else {
+//             console.log("javob:", data);
+//         }
+//     });  
+
+//     console.log("passed here 1");
+
+
+// // 22 - DARS / ASYNCHRONOUS FUNCTIONLARNI QO'LLASH
+
+
+// console.log("Jack Ma gives advice🎤");
+
+// const list = [
+//     "Be a good student and study hard", // 0-20
+//     "Follow a right Boss and make lots of mistakes", // 20-30
+//     "Start to work for yourself",                    // 30-40
+//     "Do what you are the best!",                     // 40-50
+//     "Support youth 🤝💵",                          // 50-60
+//     "Relax 😎"                                    // 60 +
+// ];
+
+//// parametrda=> a= age; 
+// async function giveAdvice(a) {
+//     if(typeof a !== "number") throw new Error("insert a number!"); 
+//         else if(a <= 20) return list[0];
+//         else if(a > 20 && a <= 30) return list[1];
+//         else if(a > 30 && a <= 40) return list[2];
+//         else if(a > 40 && a <= 50) return list[3];
+//         else if(a > 50 && a <= 60) return list[4];
+//         else {
+//             return list[5];
+//             // setTimeout(function (){
+//             //     return list[5];
+//             // }, 5000);
+//         }
+//     };
+    // // bu yerda faqat definitionda async functiondan foydalandik, call da then va catch dan foydalandik. 
+    // // quyidagi tartibda dastlab 0 va 1 keyin advice chiqadi. sabab: dastlab sync keyin async functionlar ishga tushadi.
+    // // agarda shu yerda boshqa yoshlarni ham so'ramoqchi bo'lsak, callbackhell- o'ta noqulay code hozil bo'ladi. biz quyida boshqa usuldan foydalanamiz.
+    // console.log("passed here 0");
+
+    // giveAdvice(90).then(data => { 
+    //     console.log("Javob:", data);
+    // })
+    // .catch((err) => {
+    //     console.log("ERROR:", err);
+    // });
+
+    // console.log("passed here 1");
+
+    // // async / await lardan foydalandik. javoblar tartib bilan chiqadi.
+    // async function run() {
+    //     let javob = await giveAdvice(17);
+    //     console.log(javob);
+    //     javob = await giveAdvice(34);
+    //     console.log(javob);
+    //     javob = await giveAdvice(56);
+    //     console.log(javob);
+    // };
+    // run();
+
+
+// // promise bilan  settimeoutni ishga tushirib ko'ramiz.
+
+
+    // async function giveAdvice(a) {
+    // if(typeof a !== "number") throw new Error("insert a number!"); 
+    //     else if(a <= 20) return list[0];
+    //     else if(a > 20 && a <= 30) return list[1];
+    //     else if(a > 30 && a <= 40) return list[2];
+    //     else if(a > 40 && a <= 50) return list[3];
+    //     else if(a > 50 && a <= 60) return list[4];
+    //     else {
+    //         return new Promise((resolve, reject) => {
+    //             // setTimeout( () => {          // setintervalni sinab ko'rish uchun bu qator yopildi.
+    //                 setInterval( () => {
+    //                 resolve(list[5]);
+    //             }, 1000);
+    //         });
+    //     }
+    // };
+
+
+    // async function run() {
+    //     let javob = await giveAdvice(69);
+    //     console.log(javob);
+    //     // javob = await giveAdvice(77);    // setinterval qo'yib tekshirish uchun bitta javob qoldi.
+    //     // console.log(javob);
+    //     // javob = await giveAdvice(40);
+    //     // console.log(javob);
+    // };
+    // run();
+
+    // // !!! set intervalni buyerda foydalanib ko'rdik. lekin natija faqat bir marta chiqdi. function to'xtadi. / Agarda shu yerda call back yozsak, javobni qayta qayta uzataveradi.
+
+
+
+////  CALLBACK FUNCTION BILAN QAYTA ISHLAB KO'RAMIZ.
 
 console.log("Jack Ma gives advice🎤");
 
@@ -13,31 +145,25 @@ const list = [
 
 // parametrda=> a= age; 
 function giveAdvice(a, callback) {
-    if(typeof a !== "number") callback("insert a number!", null);    // callbackning birinchi qismi error, ikkinchi qismi dataga tegishli. 
+    if(typeof a !== "number") callback("insert a number!", null);
         else if(a <= 20) callback(null, list[0]);
         else if(a > 20 && a <= 30) callback(null, list[1]);
         else if(a > 30 && a <= 40) callback(null, list[2]);
         else if(a > 40 && a <= 50) callback(null, list[3]);
         else if(a > 50 && a <= 60) callback(null, list[4]);
         else {
-            setTimeout(function (){
-                callback(null, list[5]);
-            }, 5000);
+            setInterval(function (){
+                callback(null, list[3]);    // listni qiymati qaysi index bo'lsa shuni interval takror qaytaradi.
+            }, 2000);
         }
     };
 
-    // 1) dastalbki tartibda passed here 0, giveadvice va passed here 1 ishga tushadi.
-    // 2) bu urinishda settimeout qo'ydik, va dastal 0 va 1 keyin advice ishga tushadi. 
     console.log("passed here 0");
-          // bu yerda parametr sifatida funciton ishga tushadi.
-    giveAdvice(88, (err,data) => {
+    giveAdvice(35, (err,data) => {
         if(err) console.log("ERROR:", err);
         else {
             console.log("javob:", data);
         }
-    });  
+    }); 
 
     console.log("passed here 1");
-
-
-
