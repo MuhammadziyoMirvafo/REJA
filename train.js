@@ -1,3 +1,25 @@
+/* MIT task-A
+
+Harf sifatida kiritilgan birinchi parametr, kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi Funktsiya tuzing
+*/
+// Masalani yechimi:
+
+function countLetter(letter, text) {
+    let count = 0;
+
+    for (let i = 0; i < text.length; i++) {
+        if (text[i] === letter) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+const result = countLetter("o", "hello world");
+console.log("result:", result);
+
+
 // 21-DARS / CALLBACK FUNCTION
 
 // console.log("Jack Ma gives advice🎤");
@@ -130,40 +152,40 @@
 
 
 
-////  CALLBACK FUNCTION BILAN QAYTA ISHLAB KO'RAMIZ.
+// ////  CALLBACK FUNCTION BILAN QAYTA ISHLAB KO'RAMIZ.
 
-console.log("Jack Ma gives advice🎤");
+// console.log("Jack Ma gives advice🎤");
 
-const list = [
-    "Be a good student and study hard", // 0-20
-    "Follow a right Boss and make lots of mistakes", // 20-30
-    "Start to work for yourself",                    // 30-40
-    "Do what you are the best!",                     // 40-50
-    "Support youth 🤝💵",                          // 50-60
-    "Relax 😎"                                    // 60 +
-];
+// const list = [
+//     "Be a good student and study hard", // 0-20
+//     "Follow a right Boss and make lots of mistakes", // 20-30
+//     "Start to work for yourself",                    // 30-40
+//     "Do what you are the best!",                     // 40-50
+//     "Support youth 🤝💵",                          // 50-60
+//     "Relax 😎"                                    // 60 +
+// ];
 
-// parametrda=> a= age; 
-function giveAdvice(a, callback) {
-    if(typeof a !== "number") callback("insert a number!", null);
-        else if(a <= 20) callback(null, list[0]);
-        else if(a > 20 && a <= 30) callback(null, list[1]);
-        else if(a > 30 && a <= 40) callback(null, list[2]);
-        else if(a > 40 && a <= 50) callback(null, list[3]);
-        else if(a > 50 && a <= 60) callback(null, list[4]);
-        else {
-            setInterval(function (){
-                callback(null, list[3]);    // listni qiymati qaysi index bo'lsa shuni interval takror qaytaradi.
-            }, 2000);
-        }
-    };
+// // parametrda=> a= age; 
+// function giveAdvice(a, callback) {
+//     if(typeof a !== "number") callback("insert a number!", null);
+//         else if(a <= 20) callback(null, list[0]);
+//         else if(a > 20 && a <= 30) callback(null, list[1]);
+//         else if(a > 30 && a <= 40) callback(null, list[2]);
+//         else if(a > 40 && a <= 50) callback(null, list[3]);
+//         else if(a > 50 && a <= 60) callback(null, list[4]);
+//         else {
+//             setInterval(function (){
+//                 callback(null, list[3]);    // listni qiymati qaysi index bo'lsa shuni interval takror qaytaradi.
+//             }, 2000);
+//         }
+//     };
 
-    console.log("passed here 0");
-    giveAdvice(35, (err,data) => {
-        if(err) console.log("ERROR:", err);
-        else {
-            console.log("javob:", data);
-        }
-    }); 
+//     console.log("passed here 0");
+//     giveAdvice(35, (err,data) => {
+//         if(err) console.log("ERROR:", err);
+//         else {
+//             console.log("javob:", data);
+//         }
+//     }); 
 
-    console.log("passed here 1");
+//     console.log("passed here 1");
