@@ -29,8 +29,18 @@ app.set("view engine", "ejs");
 
 // 4 Routing code
 app.post("/create-item", (req, res) => {
-  console.log(req.body);
-  res.json({test: "success"});
+  console.log("user entered/create-item");
+  // console.log(req.body);
+  // res.end("success");    //// inputga malumot kiritgandan keyin shu chiqadi. tekshirish uchun qilindi.
+  const new_reja = req.body.reja;
+  db.collection("plans").insertOne({reja:new_reja}, (err, data) => {
+    if(err) {
+    console.log(err);
+  res.end("smth went wrong");
+} else {
+  res.end("added successfully");
+}
+  });
 });
 
 app.get('/author', (req, res) => {
@@ -38,7 +48,18 @@ app.get('/author', (req, res) => {
 });
 
 app.get("/", function (req, res) {
-  res.render("reja");
+  console.log("user entered/");
+  db.collection("plans")
+  .find()
+  .toArray((err, data) => {
+    if(err) {
+      console.log(err);
+      res.end("something went wrong");
+      } else {
+        // console.log(data);
+        res.render("reja", {items: data});
+      }
+  });
 });
 
 
