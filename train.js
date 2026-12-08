@@ -1,23 +1,48 @@
+/* MIT TASK - B
+MASALA SHARTI:
+shunday function tuzingki, bu function yagona parametrga ega bo'lib string tarkibidagi sonlar miqdorini qaytarsin.
+*/
+// YECHIM:
+
+function countDigits(str) {
+  let count = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] >= "0" && str[i] <= "9") {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+console.log(countDigits("adh974nn2b35nn55n"));   // bunda: 8
+console.log(countDigits("abc"));                  // bunda: 0
+console.log(countDigits("1235405"));                // bunda: 7
+
+
+
+
 /* MIT task-A
 
 Harf sifatida kiritilgan birinchi parametr, kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi Funktsiya tuzing
 */
-// Masalani yechimi:
+// // Masalani yechimi:
 
-function countLetter(letter, text) {
-    let count = 0;
+// function countLetter(letter, text) {
+//     let count = 0;
 
-    for (let i = 0; i < text.length; i++) {
-        if (text[i] === letter) {
-            count++;
-        }
-    }
+//     for (let i = 0; i < text.length; i++) {
+//         if (text[i] === letter) {
+//             count++;
+//         }
+//     }
 
-    return count;
-}
+//     return count;
+// }
 
-const result = countLetter("o", "hello world");
-console.log("result:", result);
+// const result = countLetter("o", "hello world");
+// console.log("result:", result);
 
 
 // 21-DARS / CALLBACK FUNCTION
