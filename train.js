@@ -1,24 +1,102 @@
+class Shop {
+  constructor(apple, bread, juice) {
+    this.products = { apple, bread, juice };
+  }
+
+  // Joriy vaqtni "20:40" ko'rinishida qaytaradi
+  time() {
+    const now = new Date();
+    const oclock = String(now.getHours()).padStart(2, "0");
+    const min = String(now.getMinutes()).padStart(2, "0");
+    return `${oclock}:${min}`;
+  }
+
+  left() {
+    const { apple, bread, juice } = this.products;
+    return `Now ${this.time()}.
+      there are ${apple} apple, ${bread} bread and ${juice} juice.`;
+  }
+
+  sell(name, count) {
+    if (!(name in this.products)) {
+      return `Now ${this.time()}.
+          "${name}" does not exist`;
+    }
+    if (this.products[name] < count) {
+      return `Now ${this.time()}.
+          Insufficient stock: ${name} only ${this.products[name]} exist`;
+    }
+
+    this.products[name] -= count;
+    return `Now ${this.time()}.
+        ${count} ${name} sold`;
+  }
+
+  receive(name, count) {
+    if (!(name in this.products)) {
+      return `Now ${this.time()}.
+          "${name}" does not exist`;
+    }
+
+    this.products[name] += count;
+    return `Now ${this.time()}.
+        ${count} ${name} received.`;
+  }
+}
+
+// checking
+const shop = new Shop(2, 4, 3);
+
+// const result = shop.left();
+// console.log(result);
+
+// const result2 = shop.sell("apple", 7);
+// console.log(result2);
+
+
+// const result2 = shop.sell("juice", 2);
+// console.log(result2);
+
+// const result3 = shop.sell("milk", 3);
+// console.log(result3);
+
+const result4 = shop.receive("juice", 4);
+console.log(result4);
+
+
+const result2 = shop.sell("juice", 6);
+console.log(result2);
+
+// const result5 = shop.receive("water", 4);
+// console.log(result5);
+
+const result = shop.left();
+console.log(result);
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
 /* MIT TASK - B
 MASALA SHARTI:
 shunday function tuzingki, bu function yagona parametrga ega bo'lib string tarkibidagi sonlar miqdorini qaytarsin.
 */
-// YECHIM:
+// // YECHIM:
 
-function countDigits(str) {
-  let count = 0;
+// function countDigits(str) {
+//   let count = 0;
 
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] >= "0" && str[i] <= "9") {
-      count++;
-    }
-  }
+//   for (let i = 0; i < str.length; i++) {
+//     if (str[i] >= "0" && str[i] <= "9") {
+//       count++;
+//     }
+//   }
 
-  return count;
-}
+//   return count;
+// }
 
-console.log(countDigits("adh974nn2b35nn55n"));   // bunda: 8
-console.log(countDigits("abc"));                  // bunda: 0
-console.log(countDigits("1235405"));                // bunda: 7
+// console.log(countDigits("adh974nn2b35nn55n"));   // bunda: 8
+// console.log(countDigits("abc"));                  // bunda: 0
+// console.log(countDigits("1235405"));                // bunda: 7
 
 
 
