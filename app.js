@@ -16,6 +16,7 @@ const app = express();
 
 // MongoDB connect
 const db =require("./server").db();
+const MongoDB = require("mongodb");
 
 // 1: Kirish code
 app.use(express.static("public"));
@@ -49,6 +50,14 @@ app.post("/create-item", (req, res) => {
 // app.get('/author', (req, res) => {
 //   res.render("author", {user: user})
 // });
+
+app.post("/delete-item", (req, res) => {
+  const id =req.body.id;
+  // console.log("mana id:", id);
+  db.collection("plans").deleteOne({_id: new MongoDB.ObjectId(id)}, function(err,data) {
+    res.json({state: "muvaffaqqiyatli"});
+  })
+})
 
 app.get("/", function (req, res) {
   console.log("user entered/");
