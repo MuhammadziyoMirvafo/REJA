@@ -1,13 +1,27 @@
+/*TASK-C
+
+Shop nomli class tuzing, va bu class 3 xill parametr qabul qilsin.
+Hamda classning quyidagdek 3'ta metodi bo'lsin:
+
+1) qoldiq
+2) sotish
+3) qabul
+
+Har bir metod ishga tushgan vaqtda log qilinsin
+*/
+
+// YECHIM
+
 class Shop {
   constructor(apple, bread, juice) {
     this.products = { apple, bread, juice };
   }
 
-  // Joriy vaqtni "20:40" ko'rinishida qaytaradi
+  // Joriy vaqtni ko'rsatish
   time() {
     const now = new Date();
-    const oclock = String(now.getHours()).padStart(2, "0");
-    const min = String(now.getMinutes()).padStart(2, "0");
+    const oclock = String(now.getHours()).padStart(2, "0");    // getHours va padStart bular tayyor classlar.
+    const min = String(now.getMinutes()).padStart(2, "0");     // (2,"0") => agar daqiqa 1 xonali bo'lsa oldiga 0 qo'y degani.
     return `${oclock}:${min}`;
   }
 
