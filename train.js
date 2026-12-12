@@ -1,3 +1,32 @@
+/* 
+TASK D
+
+Ikkita parametra ega function tuzing, va functioning berilgan birinchi va ikkinchi parametr qiymatlari o'zaro to'liq mos kelsa true qiymat qaytarsin.
+
+Masalan: checkContent("mitgroup", "gmtiprou") return true
+
+YECHIM:
+*/
+
+function checkContent(a, b) {
+  if (a.length !== b.length) return false;
+
+  const one = a.split("").sort().join("");
+  const two = b.split("").sort().join("");
+
+  return one === two;
+}
+
+const result1 = checkContent("apple", "apl");
+console.log("Result:", result1);
+
+const result2 = checkContent("lemon", "melon");
+console.log("Result:", result2);
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 /*TASK-C
 
 Shop nomli class tuzing, va bu class 3 xill parametr qabul qilsin.
@@ -10,56 +39,56 @@ Hamda classning quyidagdek 3'ta metodi bo'lsin:
 Har bir metod ishga tushgan vaqtda log qilinsin
 */
 
-// YECHIM
+// // YECHIM
 
-class Shop {
-  constructor(apple, bread, juice) {
-    this.products = { apple, bread, juice };
-  }
+// class Shop {
+//   constructor(apple, bread, juice) {
+//     this.products = { apple, bread, juice };
+//   }
 
-  // Joriy vaqtni ko'rsatish
-  time() {
-    const now = new Date();
-    const oclock = String(now.getHours()).padStart(2, "0");    // getHours va padStart bular "Date" calssining tayyor metodlari.
-    const min = String(now.getMinutes()).padStart(2, "0");     // (2,"0") => agar daqiqa 1 xonali bo'lsa oldiga 0 qo'y degani.
-    return `${oclock}:${min}`;
-  }
+//   // Joriy vaqtni ko'rsatish
+//   time() {
+//     const now = new Date();
+//     const oclock = String(now.getHours()).padStart(2, "0");    // getHours va padStart bular "Date" calssining tayyor metodlari.
+//     const min = String(now.getMinutes()).padStart(2, "0");     // (2,"0") => agar daqiqa 1 xonali bo'lsa oldiga 0 qo'y degani.
+//     return `${oclock}:${min}`;
+//   }
 
-  left() {
-    const { apple, bread, juice } = this.products;
-    return `Now ${this.time()}.
-      there are ${apple} apple, ${bread} bread and ${juice} juice.`;
-  }
+//   left() {
+//     const { apple, bread, juice } = this.products;
+//     return `Now ${this.time()}.
+//       there are ${apple} apple, ${bread} bread and ${juice} juice.`;
+//   }
 
-  sell(name, count) {
-    if (!(name in this.products)) {
-      return `Now ${this.time()}.
-          "${name}" does not exist`;
-    }
-    if (this.products[name] < count) {
-      return `Now ${this.time()}.
-          Insufficient stock: ${name} only ${this.products[name]} exist`;
-    }
+//   sell(name, count) {
+//     if (!(name in this.products)) {
+//       return `Now ${this.time()}.
+//           "${name}" does not exist`;
+//     }
+//     if (this.products[name] < count) {
+//       return `Now ${this.time()}.
+//           Insufficient stock: ${name} only ${this.products[name]} exist`;
+//     }
 
-    this.products[name] -= count;
-    return `Now ${this.time()}.
-        ${count} ${name} sold`;
-  }
+//     this.products[name] -= count;
+//     return `Now ${this.time()}.
+//         ${count} ${name} sold`;
+//   }
 
-  receive(name, count) {
-    if (!(name in this.products)) {
-      return `Now ${this.time()}.
-          "${name}" does not exist`;
-    }
+//   receive(name, count) {
+//     if (!(name in this.products)) {
+//       return `Now ${this.time()}.
+//           "${name}" does not exist`;
+//     }
 
-    this.products[name] += count;
-    return `Now ${this.time()}.
-        ${count} ${name} received.`;
-  }
-}
+//     this.products[name] += count;
+//     return `Now ${this.time()}.
+//         ${count} ${name} received.`;
+//   }
+// }
 
 // checking
-const shop = new Shop(2, 4, 3);
+// const shop = new Shop(2, 4, 3);
 
 // const result = shop.left();
 // console.log(result);
@@ -74,18 +103,18 @@ const shop = new Shop(2, 4, 3);
 // const result3 = shop.sell("milk", 3);
 // console.log(result3);
 
-const result4 = shop.receive("juice", 4);
-console.log(result4);
+// const result4 = shop.receive("juice", 4);
+// console.log(result4);
 
 
-const result2 = shop.sell("juice", 6);
-console.log(result2);
+// const result2 = shop.sell("juice", 6);
+// console.log(result2);
 
 // const result5 = shop.receive("water", 4);
 // console.log(result5);
 
-const result = shop.left();
-console.log(result);
+// const result = shop.left();
+// console.log(result);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////
 
