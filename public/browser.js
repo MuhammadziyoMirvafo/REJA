@@ -51,10 +51,53 @@ document.addEventListener("click", function(e){
   }
   //edit operation
   if(e.target.classList.contains("edit-me")) {
-     alert("pressed 'Edit' button");              // button ishlayotganini tekshirish uchun
+    //  alert("pressed 'Edit' button");              // button ishlayotganini tekshirish uchun
+    let userInput = prompt(
+      "Make changes!",
+      e.target.parentElement.parentElement.querySelector(".item-text").textContent
+    );
+    if(userInput) {
+    // console.log(userInput); // buni vazifasi yangi kiritilgan textni consoleda chiqarish.
+      axios.post("/edit-item", {
+        id: e.target.getAttribute("data-id"),
+        new_input: userInput,                   // id: va new_input degan qator => req.body. axios: user kiritgan yangi matnni new_input degan qutiga solib severga yubordi.
+      }).then((response) => {
+        console.log(response.data);
+        e.target.parentElement.parentElement.querySelector(
+          ".item-text"               
+        ).textContent = userInput;   
+      })
+  .catch((err) => {
+      console.log("please, try again");
+      alert("Something went wrong. Please, try again");   // thenni ichida biror xato bo'lsa yoki server bilan bog'liq xato bo'lsa alert frontda chiqadi.
+    });
+    }
   }
 });
 
+document.getElementById("clean-all").addEventListener("click", function() {
+  axios.post("/delete-all",  {delete_all: true}).then(response => {
+    console.log("hammasi o'chsin:",response.data)    // response serverdan kelyapti, "data" ni axios yaratayapti.
+    console.log(response.data);
+      /* 
+              Jarayon
+        Server yuboradi:
+        js
+        res.json({ natija: "all plans deleted" });
+        Brauzerdagi axios buni qabul qilib, o'zi obyektga o'raydi:
+        js
+        response = {
+          data: { natija: "all plans deleted" },   // serverning javobi shu yerga solinadi
+          status: 200,
+          headers: {...},
+          ...
+        }
+        Shu obyekt .then ga response nomi bilan beriladi.
+      */
+    alert(response.data.natija); 
+    document.location.reload();
+  }) 
+});
 
 
 

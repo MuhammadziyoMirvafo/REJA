@@ -20,7 +20,7 @@ class Shop {
   // Joriy vaqtni ko'rsatish
   time() {
     const now = new Date();
-    const oclock = String(now.getHours()).padStart(2, "0");    // getHours va padStart bular tayyor classlar.
+    const oclock = String(now.getHours()).padStart(2, "0");    // getHours va padStart bular "Date" calssining tayyor metodlari.
     const min = String(now.getMinutes()).padStart(2, "0");     // (2,"0") => agar daqiqa 1 xonali bo'lsa oldiga 0 qo'y degani.
     return `${oclock}:${min}`;
   }

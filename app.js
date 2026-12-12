@@ -59,6 +59,26 @@ app.post("/delete-item", (req, res) => {
   })
 })
 
+app.post("/edit-item", (req, res) => {
+  const malumot = req.body;    // axios yubordi req.bodyni.
+  console.log("frontenddan dmalumot:", malumot);
+  db.collection("plans").findOneAndUpdate(
+    {_id: new MongoDB.ObjectId(malumot.id)}, 
+    {$set: {reja: malumot.new_input}}, // bu:databaseda "reja:" nomli malumot bor. req bodyda => new_inputda kelgan malumotni serverga kirit degani.
+    function(err, data) {
+      res.json({natija: "muvaffaqqiyatli"});  // bu: databasedan o'zgartirilgan malumotni olib res.json formatda axiosga yubordi. .then qabul qiladi.
+    }
+  );
+});
+
+app.post("/delete-all", (req, res) => {
+  if(req.body.delete_all) {
+    db.collection("plans").deleteMany(function() {
+      res.json({ natija: "all plans deleted"});
+    })
+  }
+});
+
 app.get("/", function (req, res) {
   console.log("user entered/");
   db.collection("plans")
