@@ -8,7 +8,10 @@ YECHIM:
 
 function findDoublers(str) {
     const seen_alphabets = new Set();      // new Set bu daftar desak bo'ladi. ko'rilgan harflar shu yerda saqlanadi.
-
+    
+    const new_set = new Set(str);          // bu umumiy sintaxga aloqasi yo'q, setni ichini ko'rish uchun.
+    console.log("new_set:", new Set(str));
+   
     // for > alphabet degan o'zgaruvchiga str ning ichidagi har bir harfni joyla / degani.
     for(const alphabet of str) {      // Sikl stringdagi harflarni birma-bir oladi. Har aylanishda char ichida bitta harf bo'ladi. "banana" uchun ketma-ket: b, a, n, a, n, a.
         if  (seen_alphabets.has(alphabet)) {
@@ -26,16 +29,20 @@ console.log("result1:", result1)
 const result2 = findDoublers("lemon");
 console.log("result2:", result2)
 
+console.log("==== IKKINCHI USUL ===")
 
-function findDoublers(str) {
-  return new Set(str).size < str.length;
-}
+// function findDoublers(str) {
+//     const new_set = new Set(str);
+//     console.log("new_set:", new Set(str));      // Set() ichida bir xil qiymat saqlamaydi, ya'ni str da bir xil qiymat kelsa faqat bittasini oladi.
 
-const result3 = findDoublers("banana")
-console.log("result3:",result3)
+//   return new Set(str).size < str.length;   // bu yerda agarda ikkita bir xil alifbo bo'lsa dastlabki length bilan bir xil chiqmaydi va shuni asosida true yoki false aniqlanadi
+// }
 
-const result4 = findDoublers("lime")
-console.log("result4:",result4)
+// const result3 = findDoublers("potato")
+// console.log("result3:",result3)
+
+// const result4 = findDoublers("milk")
+// console.log("result4:",result4)
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
