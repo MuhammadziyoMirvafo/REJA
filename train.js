@@ -1,4 +1,4 @@
-/*
+/* TASK F
 Yagona string argumentga ega findDoublers nomli function tuzing. Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa true yokida false natija qaytarsin.
 
 Masalan: findDoublers("hello") return true
@@ -19,25 +19,25 @@ function findDoublers(str) {
     return ("there is no same alphabet");
 }
 
-const result = findDoublers("banana");
-console.log("result:", result)
+const result1 = findDoublers("banana");
+console.log("result1:", result1)
 
 
 const result2 = findDoublers("lemon");
 console.log("result2:", result2)
 
 
+function findDoublers(str) {
+  return new Set(str).size < str.length;
+}
 
+const result3 = findDoublers("banana")
+console.log("result3:",result3)
 
+const result4 = findDoublers("lime")
+console.log("result4:",result4)
 
-
-
-
-
-
-
-
-
+///////////////////////////////////////////////////////////////////////////////////////
 
 /* 
 TASK D
