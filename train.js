@@ -1,3 +1,44 @@
+/*
+Yagona string argumentga ega findDoublers nomli function tuzing. Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa true yokida false natija qaytarsin.
+
+Masalan: findDoublers("hello") return true
+
+YECHIM:
+*/
+
+function findDoublers(str) {
+    const seen_alphabets = new Set();      // new Set bu daftar desak bo'ladi. ko'rilgan harflar shu yerda saqlanadi.
+
+    // for > alphabet degan o'zgaruvchiga str ning ichidagi har bir harfni joyla / degani.
+    for(const alphabet of str) {      // Sikl stringdagi harflarni birma-bir oladi. Har aylanishda char ichida bitta harf bo'ladi. "banana" uchun ketma-ket: b, a, n, a, n, a.
+        if  (seen_alphabets.has(alphabet)) {
+            return ("there are same alphabets");
+        }
+        seen_alphabets.add(alphabet);
+    }
+    return ("there is no same alphabet");
+}
+
+const result = findDoublers("banana");
+console.log("result:", result)
+
+
+const result2 = findDoublers("lemon");
+console.log("result2:", result2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 
 TASK D
 
@@ -8,20 +49,20 @@ Masalan: checkContent("mitgroup", "gmtiprou") return true
 YECHIM:
 */
 
-function checkContent(a, b) {
-  if (a.length !== b.length) return false;
+// function checkContent(a, b) {
+//   if (a.length !== b.length) return false;
 
-  const one = a.split("").sort().join("");
-  const two = b.split("").sort().join("");
+//   const one = a.split("").sort().join("");
+//   const two = b.split("").sort().join("");
 
-  return one === two;
-}
+//   return one === two;
+// }
 
-const result1 = checkContent("apple", "apl");
-console.log("Result:", result1);
+// const result1 = checkContent("apple", "apl");
+// console.log("Result:", result1);
 
-const result2 = checkContent("lemon", "melon");
-console.log("Result:", result2);
+// const result2 = checkContent("lemon", "melon");
+// console.log("Result:", result2);
 
 
 
