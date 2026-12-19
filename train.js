@@ -1,35 +1,69 @@
-/* TASK F
-Yagona string argumentga ega findDoublers nomli function tuzing. Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa true yokida false natija qaytarsin.
+/* 
+TASK K
 
-Masalan: findDoublers("hello") return true
+Berilayotgan parametr tarkibida nechta unli harf bor ekanligini aniqlovchi function tuzing.
+
+Masalan: countVowels("string") return 1
 
 YECHIM:
 */
 
-function findDoublers(str) {
-    const seen_alphabets = new Set();      // new Set bu daftar desak bo'ladi. ko'rilgan harflar shu yerda saqlanadi.
-    
-    const new_set = new Set(str);          // bu umumiy sintaxga aloqasi yo'q, setni ichini ko'rish uchun.
-    console.log("new_set:", new Set(str));
-   
-    // for > alphabet degan o'zgaruvchiga str ning ichidagi har bir harfni joyla / degani.
-    for(const alphabet of str) {      // Sikl stringdagi harflarni birma-bir oladi. Har aylanishda char ichida bitta harf bo'ladi. "banana" uchun ketma-ket: b, a, n, a, n, a.
-        if  (seen_alphabets.has(alphabet)) {
-            return ("there are same alphabets");
-        }
-        seen_alphabets.add(alphabet);
+function countVowels (str) {
+  const vowels = "aeiuo";
+  let count = 0;
+
+  for (const alphabet of str.toLowerCase()) {
+    if (vowels.includes(alphabet)) {
+      count++;
     }
-    return ("there is no same alphabet");
+  }
+
+  return count;
 }
 
-const result1 = findDoublers("banana");
-console.log("result1:", result1)
+const result1 = countVowels("apple");
+const result2 = countVowels("Uzbekistan");
+
+console.log("result1:", result1);
+console.log("result2:", result2);
 
 
-const result2 = findDoublers("lemon");
-console.log("result2:", result2)
 
-console.log("==== IKKINCHI USUL ===")
+
+////////////////////////////////////////////////////////////////
+
+
+// /* TASK F
+// Yagona string argumentga ega findDoublers nomli function tuzing. Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa true yokida false natija qaytarsin.
+
+// Masalan: findDoublers("hello") return true
+
+// YECHIM:
+// */
+
+// function findDoublers(str) {
+//     const seen_alphabets = new Set();      // new Set bu daftar desak bo'ladi. ko'rilgan harflar shu yerda saqlanadi.
+    
+//     const new_set = new Set(str);          // bu umumiy sintaxga aloqasi yo'q, setni ichini ko'rish uchun.
+//     console.log("new_set:", new Set(str));
+   
+//     // for > alphabet degan o'zgaruvchiga str ning ichidagi har bir harfni joyla / degani.
+//     for(const alphabet of str) {      // Sikl stringdagi harflarni birma-bir oladi. Har aylanishda char ichida bitta harf bo'ladi. "banana" uchun ketma-ket: b, a, n, a, n, a.
+//         if  (seen_alphabets.has(alphabet)) {
+//             return ("there are same alphabets");
+//         }
+//         seen_alphabets.add(alphabet);
+//     }
+//     return ("there is no same alphabet");
+// }
+
+// const result1 = findDoublers("banana");
+// console.log("result1:", result1)
+
+// const result2 = findDoublers("lemon");
+// console.log("result2:", result2)
+
+// console.log("==== IKKINCHI USUL ===")
 
 // function findDoublers(str) {
 //     const new_set = new Set(str);
